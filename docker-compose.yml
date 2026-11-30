@@ -18,20 +18,14 @@ services:
       retries: 5
 
   php:
-    image: alpine:3.20
-    container_name: laravel_php_fpm
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
     restart: unless-stopped
-    working_dir: /var/www/html
-    command: >
-      sh -c "
-        apk add --no-cache php83 php83-fpm php83-session php83-pdo php83-pdo_pgsql php83-pgsql php83-mbstring php83-xml php83-xmlwriter php83-tokenizer php83-openssl php83-fileinfo php83-dom &&
-        ln -sf /usr/bin/php83 /usr/bin/php &&
-        ln -sf /usr/sbin/php-fpm83 /usr/sbin/php-fpm &&
-        sed -i 's/^listen = 127.0.0.1:9000/listen = 9000/' /etc/php83/php-fpm.d/www.conf &&
-        exec php-fpm -F
-      "
+    container_name: laravel_php_fpm
     volumes:
       - ./:/var/www/html
+      - ./docker/php/local.ini:/usr/local/etc/php/conf.d/local.ini:ro
     depends_on:
       db:
         condition: service_healthy
@@ -50,3 +44,4 @@ services:
 
 volumes:
   pgdata:
+
