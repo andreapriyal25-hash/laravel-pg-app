@@ -94,7 +94,7 @@
                     <td>{{ $product->stock }}</td>
                     <td>{{ $product->is_active ? 'Aktif' : 'Nonaktif' }}</td>
                     <td>
-                        <button class="btn btn-sm btn-warning" type="button" data-bs-toggle="collapse" data-bs-target="#editProd{{ $product->id }}">
+                        <button type="button" class="btn btn-sm btn-warning" onclick="toggleEditRow('editProd{{ $product->id }}')">
                             Edit
                         </button>
                         <form method="POST" action="{{ route('products.destroy', $product) }}" class="d-inline" onsubmit="return confirm('Hapus produk ini?')">
@@ -104,7 +104,7 @@
                         </form>
                     </td>
                 </tr>
-                <tr class="collapse" id="editProd{{ $product->id }}">
+                <tr id="editProd{{ $product->id }}" style="display: none;">
                     <td colspan="8" class="bg-light">
                         <form method="POST" action="{{ route('products.update', $product) }}" class="row g-2 align-items-center">
                             @csrf
@@ -139,7 +139,7 @@
                             </div>
                             <div class="col-md-2">
                                 <button type="submit" class="btn btn-sm btn-success">Simpan</button>
-                                <button class="btn btn-sm btn-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#editProd{{ $product->id }}">Batal</button>
+                                <button type="button" class="btn btn-sm btn-secondary" onclick="toggleEditRow('editProd{{ $product->id }}')">Batal</button>
                             </div>
                         </form>
                     </td>
@@ -154,4 +154,12 @@
 
     {{ $products->links() }}
 </div>
+
+<script>
+    function toggleEditRow(id) {
+        const row = document.getElementById(id);
+        if (!row) return;
+        row.style.display = (row.style.display === 'none' || row.style.display === '') ? 'table-row' : 'none';
+    }
+</script>
 @endsection

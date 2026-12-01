@@ -57,7 +57,7 @@
                     <td>{{ $category->products_count }}</td>
                     <td>{{ $category->is_active ? 'Aktif' : 'Nonaktif' }}</td>
                     <td>
-                        <button class="btn btn-sm btn-warning" type="button" data-bs-toggle="collapse" data-bs-target="#editCat{{ $category->id }}">
+                        <button type="button" class="btn btn-sm btn-warning" onclick="toggleEditRow('editCat{{ $category->id }}')">
                             Edit
                         </button>
                         <form method="POST" action="{{ route('categories.destroy', $category) }}" class="d-inline" onsubmit="return confirm('Hapus kategori ini?')">
@@ -67,7 +67,7 @@
                         </form>
                     </td>
                 </tr>
-                <tr class="collapse" id="editCat{{ $category->id }}">
+                <tr id="editCat{{ $category->id }}" style="display: none;">
                     <td colspan="6" class="bg-light">
                         <form method="POST" action="{{ route('categories.update', $category) }}" class="row g-2 align-items-center">
                             @csrf
@@ -83,7 +83,7 @@
                             </div>
                             <div class="col-md-4">
                                 <button type="submit" class="btn btn-sm btn-success">Update</button>
-                                <button class="btn btn-sm btn-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#editCat{{ $category->id }}">Batal</button>
+                                <button type="button" class="btn btn-sm btn-secondary" onclick="toggleEditRow('editCat{{ $category->id }}')">Batal</button>
                             </div>
                         </form>
                     </td>
@@ -96,4 +96,12 @@
         </tbody>
     </table>
 </div>
+
+<script>
+    function toggleEditRow(id) {
+        const row = document.getElementById(id);
+        if (!row) return;
+        row.style.display = (row.style.display === 'none' || row.style.display === '') ? 'table-row' : 'none';
+    }
+</script>
 @endsection
