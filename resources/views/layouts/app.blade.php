@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<title>@yield('title', 'ERP Back-Office')</title>
+<title>@yield('title', 'Sunbaru')</title>
 <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, sans-serif; display: flex; min-height: 100vh; background: #f8fafc; color: #0f172a; }
@@ -40,9 +40,6 @@
     <a href="{{ route('modules.placeholder', 'warehouse') }}" class="{{ request()->is('modules/warehouse') ? 'active' : '' }}">Warehouse</a>
     <a href="{{ route('modules.placeholder', 'finance') }}" class="{{ request()->is('modules/finance') ? 'active' : '' }}">Finance</a>
     <a href="{{ route('modules.placeholder', 'report-excel') }}" class="{{ request()->is('modules/report-excel') ? 'active' : '' }}">Report (Excel)</a>
-    @if(auth()->check() && ((is_object(auth()->user()->role) ? (auth()->user()->role->name ?? null) : auth()->user()->role) === 'admin' || auth()->user()->role === 'admin' || (method_exists(auth()->user(), 'hasRole') && auth()->user()->hasRole('admin'))))
-        <a href="{{ route('modules.placeholder', 'administration') }}" class="{{ request()->is('modules/administration') ? 'active' : '' }}">Administration</a>
-    @endif
 </aside>
 
 <div class="main">
