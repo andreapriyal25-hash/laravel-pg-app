@@ -39,4 +39,9 @@ class TvChannel extends Model
 
         return round(($clicks / $impressions) * 100, 2);
     }
+
+public function orders()
+{
+    return $this->hasMany(\App\Models\Order::class, "tv_channel_id");
+}
 }
