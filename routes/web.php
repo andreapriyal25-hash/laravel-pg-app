@@ -9,6 +9,7 @@ use App\Http\Controllers\FulfillmentController;
 use App\Http\Controllers\ReportingController;
 use App\Http\Controllers\CoreAuthController;
 use App\Http\Controllers\CatalogController;
+use App\Http\Controllers\BroadcastController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\BroadcastScheduleController;
 use App\Http\Controllers\ProductController;
@@ -52,6 +53,9 @@ Route::post('/modules/fulfillment', [FulfillmentController::class, 'store'])->na
 
     Route::get('/modules/catalog', [CatalogController::class, 'index'])->name('modules.catalog.index');
 Route::post('/modules/catalog', [CatalogController::class, 'store'])->name('modules.catalog.store');
+
+    Route::get('/modules/broadcast', [BroadcastController::class, 'index'])->name('modules.broadcast.index');
+Route::post('/modules/broadcast', [BroadcastController::class, 'store'])->name('modules.broadcast.store');
 
     Route::get('/modules/{module}', function (string $module) {
         if ($module === 'core-auth' && ! auth()->user()->hasRole('admin')) {
