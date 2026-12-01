@@ -32,6 +32,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/orders', [OrderController::class, 'create'])->name('orders.create');
     Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
     Route::post('/orders/{order}/cancel', [OrderController::class, 'cancel'])->name('orders.cancel');
+    Route::post('/orders/{order}/paid', [OrderController::class, 'markPaid'])->name('orders.paid');
 
     Route::get('/modules/{module}', function (string $module) {
         if ($module === 'core-auth' && ! auth()->user()->hasRole('admin')) {

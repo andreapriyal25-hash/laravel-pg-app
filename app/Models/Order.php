@@ -3,34 +3,49 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Order extends Model
 {
     protected $fillable = [
-        'user_id',
-        'vendor_id',
-        'order_number',
-        'status',
-        'total_amount',
+        "user_id",
+        "vendor_id",
+        "tv_channel_id",
+        "broadcast_schedule_id",
+        "order_number",
+        "status",
+        "total_amount",
     ];
 
-    public function items()
+    public function items(): HasMany
     {
         return $this->hasMany(OrderItem::class);
     }
 
-    public function payment()
+    public function payment(): HasOne
     {
         return $this->hasOne(Payment::class);
     }
 
-    public function shipment()
+    public function shipment(): HasOne
     {
         return $this->hasOne(Shipment::class);
     }
 
-    public function vendor()
+    public function vendor(): BelongsTo
     {
         return $this->belongsTo(Vendor::class);
+    }
+
+    public function tvChannel(): BelongsTo
+    {
+        return $this->belongsTo(TvChannel::class, "tv_channel_id");
+    }
+
+    public function broadcastSchedule(): BelongsTo
+    {
+        return $this->belongsTo(BroadcastSchedule::class, "broadcast_schedule_id");
     }
 }
