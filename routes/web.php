@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\InstallmentController;
+use App\Http\Controllers\FulfillmentController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\BroadcastScheduleController;
 use App\Http\Controllers\ProductController;
@@ -38,6 +39,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/modules/installment', [InstallmentController::class, 'index'])->name('modules.installment.index');
 Route::post('/modules/installment', [InstallmentController::class, 'store'])->name('modules.installment.store');
+
+    Route::get('/modules/fulfillment', [FulfillmentController::class, 'index'])->name('modules.fulfillment.index');
+Route::post('/modules/fulfillment', [FulfillmentController::class, 'store'])->name('modules.fulfillment.store');
 
     Route::get('/modules/{module}', function (string $module) {
         if ($module === 'core-auth' && ! auth()->user()->hasRole('admin')) {
