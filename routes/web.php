@@ -4,7 +4,9 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\BroadcastScheduleController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\TvChannelController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect()->route('dashboard'));
@@ -24,6 +26,8 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('categories', CategoryController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::resource('products', ProductController::class)->only(['index', 'store', 'update', 'destroy']);
+    Route::resource('tv-channels', TvChannelController::class)->only(['index', 'store', 'update', 'destroy']);
+    Route::resource('broadcast-schedules', BroadcastScheduleController::class)->only(['index', 'store', 'update', 'destroy']);
 
     Route::get('/orders', [OrderController::class, 'create'])->name('orders.create');
     Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');

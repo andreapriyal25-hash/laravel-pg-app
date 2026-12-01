@@ -22,33 +22,22 @@
 </head>
 <body>
     <aside class="sidebar">
-        <h2>Back-Office ERP</h2>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;"><img src="{{ asset('images/sunbaru-logo.jpeg') }}" alt="Logo Sunbaru" style="width:40px;height:40px;border-radius:50%;object-fit:cover;background:#fff;flex-shrink:0;"><h2 style="margin:0;">Sunbaru</h2></div>
 
-        <div class="nav-label">Utama</div>
         <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">Dashboard</a>
-
-        <div class="nav-label">7 Modul Sistem</div>
-        @if(auth()->user()->hasRole('admin'))
-            <a href="{{ route('modules.placeholder', 'core-auth') }}">1. Core &amp; Auth (User/Role)</a>
+        <a href="{{ route('products.index') }}" class="{{ request()->routeIs('products.*', 'categories.*') ? 'active' : '' }}">Master Data</a>
+        <a href="{{ route('tv-channels.index') }}" class="{{ request()->routeIs('tv-channels.*') ? 'active' : '' }}">Channel TV</a>
+        <a href="{{ route('broadcast-schedules.index') }}" class="{{ request()->routeIs('broadcast-schedules.*') ? 'active' : '' }}">Schedule</a>
+        <a href="{{ route('orders.create') }}" class="{{ request()->routeIs('orders.*') ? 'active' : '' }}">Order</a>
+        <a href="{{ route('modules.placeholder', 'sales') }}" class="{{ request()->is('modules/sales') ? 'active' : '' }}">Sales</a>
+        <a href="{{ route('modules.placeholder', 'warehouse') }}" class="{{ request()->is('modules/warehouse') ? 'active' : '' }}">Warehouse</a>
+        <a href="{{ route('modules.placeholder', 'finance') }}" class="{{ request()->is('modules/finance') ? 'active' : '' }}">Finance</a>
+        <a href="{{ route('modules.placeholder', 'report-excel') }}" class="{{ request()->is('modules/report-excel') ? 'active' : '' }}">Report (Excel)</a>
+        @if(auth()->check() && ((is_object(auth()->user()->role) ? (auth()->user()->role->name ?? null) : auth()->user()->role) === 'admin' || auth()->user()->role === 'admin' || (method_exists(auth()->user(), 'hasRole') && auth()->user()->hasRole('admin'))))
+            <a href="{{ route('modules.placeholder', 'administration') }}" class="{{ request()->is('modules/administration') ? 'active' : '' }}">Administration</a>
         @endif
-        <a href="{{ route('products.index') }}">2. Catalog &amp; Merchandising</a>
-        <a href="{{ route('modules.placeholder', 'broadcast') }}">3. TV Broadcast Schedule</a>
-        <a href="{{ route('orders.create') }}" class="{{ request()->routeIs('orders.*') ? 'active' : '' }}">4. Order &amp; Payment</a>
-        <a href="{{ route('modules.placeholder', 'installment') }}">5. Installment Receivables</a>
-        <a href="{{ route('modules.placeholder', 'fulfillment') }}">6. Logistics Fulfillment</a>
-        <a href="{{ route('modules.placeholder', 'reporting') }}">7. Reporting &amp; Analytics</a>
-
-        <div class="nav-label">Akun</div>
-        <a href="{{ route('password.edit') }}" class="{{ request()->routeIs('password.*') ? 'active' : '' }}">Ganti Password</a>
-    </aside>
-
-    <div class="main">
-        <header class="topbar">
-            <div><strong>@yield('page_title', 'Dashboard')</strong></div>
-            <div style="display:flex; align-items:center; gap:.75rem;">
-                <span>{{ auth()->user()->name }}</span>
-                <span class="badge">{{ strtoupper(auth()->user()->role) }}</span>
-                <form method="POST" action="{{ route('logout') }}" style="margin:0;">
+                <div style="position:relative;display:inline-block;margin-right:8px;"><button type="button" onclick="var m=document.getElementById('rolePasswordMenu');if(m)m.style.display=(m.style.display==='block'?'none':'block');" style="background:#dbeafe;color:#1d4ed8;border:none;font-size:11px;font-weight:700;padding:4px 8px;border-radius:4px;cursor:pointer;text-transform:uppercase;">{{ strtoupper($roleName ?? (auth()->user()->role->name ?? auth()->user()->role ?? 'USER')) }}</button><div id="rolePasswordMenu" style="display:none;position:absolute;right:0;top:115%;min-width:165px;background:#ffffff;border:1px solid #cbd5e1;border-radius:6px;box-shadow:0 6px 18px rgba(15,23,42,0.14);z-index:999;padding:4px 0;"><a href="{{ \Illuminate\Support\Facades\Route::has('password.edit') ? route('password.edit') : url('/password') }}" style="display:block;padding:8px 14px;color:#0f172a;text-decoration:none;font-size:13px;font-weight:500;">Ganti Password</a></div></div>
+<form method="POST" action="{{ route('logout') }}" style="margin:0;">
                     @csrf
                     <button type="submit" class="btn-logout">Logout</button>
                 </form>
@@ -59,5 +48,6 @@
             @yield('content')
         </main>
     </div>
+<script>document.addEventListener('click',function(e){var m=document.getElementById('rolePasswordMenu');if(!m)return;if(!e.target.closest('#rolePasswordMenu') && !e.target.closest('.role-badge') && !e.target.closest('[onclick*="rolePasswordMenu"]')){m.style.display='none';}});</script>
 </body>
 </html>
