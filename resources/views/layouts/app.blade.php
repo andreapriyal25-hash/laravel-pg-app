@@ -31,7 +31,7 @@
         @if(auth()->user()->hasRole('admin'))
             <a href="{{ route('modules.placeholder', 'core-auth') }}">1. Core &amp; Auth (User/Role)</a>
         @endif
-        <a href="{{ route('modules.placeholder', 'catalog') }}">2. Catalog &amp; Merchandising</a>
+        <a href="{{ route('products.index') }}">2. Catalog &amp; Merchandising</a>
         <a href="{{ route('modules.placeholder', 'broadcast') }}">3. TV Broadcast Schedule</a>
         <a href="{{ route('orders.create') }}" class="{{ request()->routeIs('orders.*') ? 'active' : '' }}">4. Order &amp; Payment</a>
         <a href="{{ route('modules.placeholder', 'installment') }}">5. Installment Receivables</a>
