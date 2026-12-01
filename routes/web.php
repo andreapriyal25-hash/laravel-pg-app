@@ -8,6 +8,7 @@ use App\Http\Controllers\InstallmentController;
 use App\Http\Controllers\FulfillmentController;
 use App\Http\Controllers\ReportingController;
 use App\Http\Controllers\CoreAuthController;
+use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\BroadcastScheduleController;
 use App\Http\Controllers\ProductController;
@@ -48,6 +49,9 @@ Route::post('/modules/fulfillment', [FulfillmentController::class, 'store'])->na
     Route::get('/modules/reporting', [ReportingController::class, 'index'])->name('modules.reporting.index');
 
     Route::get('/modules/core-auth', [CoreAuthController::class, 'index'])->name('modules.core-auth.index');
+
+    Route::get('/modules/catalog', [CatalogController::class, 'index'])->name('modules.catalog.index');
+Route::post('/modules/catalog', [CatalogController::class, 'store'])->name('modules.catalog.store');
 
     Route::get('/modules/{module}', function (string $module) {
         if ($module === 'core-auth' && ! auth()->user()->hasRole('admin')) {
