@@ -48,4 +48,9 @@ class Order extends Model
     {
         return $this->belongsTo(BroadcastSchedule::class, "broadcast_schedule_id");
     }
+
+public function payments()
+{
+    return $this->hasMany(\App\Models\Payment::class, "order_id");
+}
 }
