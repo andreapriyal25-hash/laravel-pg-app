@@ -17,6 +17,22 @@ class Order extends Model
         "order_number",
         "status",
         "total_amount",
+    "ordered_at",
+    "customer_name",
+    "phone_primary",
+    "phone_secondary",
+    "customer_address",
+    "destination",
+    "shipping_cost",
+    "tv_fee",
+    "hpp_amount",
+    "payment_method",
+    "settlement_status",
+    "expedition",
+    "transfer_info",
+    "tracking_number",
+    "expired_at",
+    "remark",
     ];
 
     public function items(): HasMany
