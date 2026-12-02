@@ -60,6 +60,7 @@ Route::post('/modules/finance', [InstallmentController::class, 'store'])->name('
 
 // 8. Report (Excel)
 Route::get('/modules/report-excel', [ReportingController::class, 'index'])->name('modules.report-excel.index');
+Route::get('/modules/report-excel/export', [ReportingController::class, 'export'])->name('modules.report-excel.export');
 
 // 9. Administration (User, Role & UserRole, Audit Log)
 Route::prefix('modules/administration')->group(function () {
