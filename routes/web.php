@@ -62,17 +62,37 @@ Route::post('/modules/finance', [InstallmentController::class, 'store'])->name('
 Route::get('/modules/report-excel', [ReportingController::class, 'index'])->name('modules.report-excel.index');
 
 // 9. Administration (User, Role & UserRole, Audit Log)
-Route::prefix('modules/administration')->middleware(function ($request, $next) {
-    if (! auth()->user()->hasRole('admin')) {
-        abort(403, 'Hanya Admin yang dapat mengakses modul Administration.');
-    }
-    return $next($request);
-})->group(function () {
-    Route::get('', [CoreAuthController::class, 'index'])->name('modules.administration.index');
-    Route::post('/users', [CoreAuthController::class, 'storeUser'])->name('modules.administration.users.store');
-    Route::put('/users/{user}/roles', [CoreAuthController::class, 'updateUserRoles'])->name('modules.administration.users.roles.update');
-    Route::post('/roles', [CoreAuthController::class, 'storeRole'])->name('modules.administration.roles.store');
-    Route::put('/roles/{role}/permissions', [CoreAuthController::class, 'updatePermissions'])->name('modules.administration.permissions.update');
+Route::prefix('modules/administration')->group(function () {
+    $ensureAdmin = function () {
+        if (! auth()->user()?->hasRole('admin')) {
+            abort(403, 'Hanya Admin yang dapat mengakses modul Administration.');
+        }
+    };
+
+    Route::get('', function (\Illuminate\Http\Request $request) use ($ensureAdmin) {
+        $ensureAdmin();
+        return app(\App\Http\Controllers\CoreAuthController::class)->index($request);
+    })->name('modules.administration.index');
+
+    Route::post('/users', function (\Illuminate\Http\Request $request) use ($ensureAdmin) {
+        $ensureAdmin();
+        return app(\App\Http\Controllers\CoreAuthController::class)->storeUser($request);
+    })->name('modules.administration.users.store');
+
+    Route::put('/users/{user}/roles', function (\Illuminate\Http\Request $request, \App\Models\User $user) use ($ensureAdmin) {
+        $ensureAdmin();
+        return app(\App\Http\Controllers\CoreAuthController::class)->updateUserRoles($request, $user);
+    })->name('modules.administration.users.roles.update');
+
+    Route::post('/roles', function (\Illuminate\Http\Request $request) use ($ensureAdmin) {
+        $ensureAdmin();
+        return app(\App\Http\Controllers\CoreAuthController::class)->storeRole($request);
+    })->name('modules.administration.roles.store');
+
+    Route::put('/roles/{role}/permissions', function (\Illuminate\Http\Request $request, \App\Models\Role $role) use ($ensureAdmin) {
+        $ensureAdmin();
+        return app(\App\Http\Controllers\CoreAuthController::class)->updatePermissions($request, $role);
+    })->name('modules.administration.permissions.update');
 });
 
 // Rute modul lama yang tetap dipertahankan agar kompatibel
