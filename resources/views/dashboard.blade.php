@@ -107,3 +107,12 @@
 </div>
 </div>
 @endsection
+
+<div class="excel-panel" style="margin-top:16px;">
+  <div class="excel-header"><h2 class="excel-title" style="font-size:16px;">Ringkasan Settlement &amp; Mutasi Stok</h2></div>
+  <div class="excel-kpi-grid">
+    <div class="excel-kpi-card"><div class="excel-kpi-label">Settlement Issued</div><div class="excel-kpi-val">Rp {{ number_format((float) ($issuedSettlementTotal ?? 0), 0, ',', '.') }}</div></div>
+    <div class="excel-kpi-card"><div class="excel-kpi-label">Settlement Paid</div><div class="excel-kpi-val">Rp {{ number_format((float) ($paidSettlementTotal ?? 0), 0, ',', '.') }}</div></div>
+    <div class="excel-kpi-card"><div class="excel-kpi-label">Mutasi Stok</div><div class="excel-kpi-val">{{ number_format((int) ($stockMovementsCount ?? 0), 0, ',', '.') }}</div></div>
+  </div>
+</div>
