@@ -48,7 +48,7 @@ Route::post('/orders/{order}/cancel', [OrderController::class, 'cancel'])->name(
 Route::post('/orders/{order}/paid', [OrderController::class, 'markPaid'])->name('orders.paid');
 
 // 5. Sales (Kalender & Grafik Tren)
-Route::get('/modules/sales', fn () => view('modules.placeholder', ['module' => 'sales']))->name('modules.sales.index');
+Route::get('/modules/sales', [\App\Http\Controllers\SalesController::class, 'index'])->name('modules.sales.index');
 
 // 6. Warehouse (Stock Barang, Stock Opname, Stock Movement)
 Route::get('/modules/warehouse', [FulfillmentController::class, 'index'])->name('modules.warehouse.index');
